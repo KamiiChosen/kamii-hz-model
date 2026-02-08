@@ -1,0 +1,31 @@
+code hz
+
+import math
+
+# Fixed parameters (rounded to 5 decimal places as allowed)
+H0 = 73.18925
+H_min = 67.39142
+alpha = 0.85097
+beta = 0.00487
+eta = -0.07938
+
+def H_of_z(z, theta_z):
+    """
+    Compute H(z) for a given redshift z and observation angle theta_z (in radians).
+
+    Parameters:
+        z (float): redshift
+        theta_z (float): observation angle in radians
+
+    Returns:
+        float: H(z)
+    """
+    denominator = 1 + alpha * math.log(1 + z) + beta * z + eta
+    return (H_min + (H0 - H_min) / denominator) * math.cos(theta_z)
+
+
+# Example usage
+if __name__ == "__main__":
+    z = 1.0
+    theta_z = 0.0  # line-of-sight, cos(theta)=1
+    print("H(z) =", H_of_z(z, theta_z))

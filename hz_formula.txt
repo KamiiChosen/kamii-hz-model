@@ -1,0 +1,22 @@
+hz_function.txt
+
+# Fixed-Parameter H(z) Function
+# Inputs: z (redshift), theta_z (radians)
+
+H0 = 73.18925
+H_min = 67.39142
+alpha = 0.85097
+beta = 0.00487
+eta = -0.07938
+
+H(z, theta_z) =
+    ( H_min
+      + (H0 - H_min)
+        / (1 + alpha * ln(1 + z) + beta * z + eta)
+    ) * cos(theta_z)
+
+Notes:
+- All parameters are fixed (no fitting).
+- Only z and theta_z are required as inputs.
+- Parameter values may be rounded to 5 decimal places.
+- Set theta_z = 0 for line-of-sight (cos(theta_z) = 1).
